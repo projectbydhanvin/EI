@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Workaround for AI Studio iframe injecting a static getter for window.fetch.
+      // This prevents UI libraries or polyfills from throwing when they try to wrap fetch.
+      try {
+        const originalFetch = window.fetch;
+        Object.defineProperty(window, "fetch", {
+          configurable: true,
+          enumerable: true,
+          get: () => originalFetch,
+          set: (newFetch) => {
+            Object.defineProperty(window, "fetch", {
+              value: newFetch,
+              writable: true,
+              configurable: true,
+              enumerable: true
+            });
+          }
+        });
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

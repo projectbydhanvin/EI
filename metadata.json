@@ -1,0 +1,6 @@
+{
+  "name": "Email Intelligence",
+  "description": "Predict and verify company email addresses by pasting employee names.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
